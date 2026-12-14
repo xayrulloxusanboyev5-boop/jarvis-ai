@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#eaf4ff;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.app{width:100%;max-width:480px;text-align:center}
+h1{letter-spacing:7px;color:#54c8ff;font-size:32px}
+.sub{color:#91a8c0}
+.circle{width:170px;height:170px;border:2px solid #38bdf8;border-radius:50%;margin:35px auto;display:grid;place-items:center;box-shadow:0 0 35px #0879bd55}
+.circle span{font-size:58px}
+.status{color:#63d5ff;min-height:24px}
+#answer{background:#102238;border:1px solid #244766;border-radius:15px;padding:18px;min-height:85px;text-align:left;line-height:1.5;margin:20px 0}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #31516e;background:#102238;color:white;font-size:16px}
+button{padding:14px 18px;border:0;border-radius:12px;background:#087fbd;color:white;font-size:16px;margin:8px;cursor:pointer}
+button:active{opacity:.7}
+small{color:#8ba5bf}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>JARVIS AI</h1>
+<div class="sub">SHAXSIY SUN'IY INTELLEKT YORDAMCHISI</div>
+<div class="circle"><span>🤖</span></div>
+<div class="status" id="status">Jarvis ishga tayyor</div>
+<div id="answer">Assalomu alaykum! Men Jarvisman. Sizni tinglashga tayyorman.</div>
+<input id="message" placeholder="Jarvisga xabar yozing...">
+<div>
+<button onclick="send()">Yuborish</button>
+<button onclick="listen()">🎙 Gapirish</button>
+</div>
+<small>JARVIS AI · Birinchi versiya</small>
+</div>
+<script>
+function send(){
+const input=document.getElementById('message');
+const text=input.value.trim();
+if(!text)return;
+document.getElementById('answer').textContent='Siz: '+text+' | Jarvis: Buyrug‘ingiz qabul qilindi. Haqiqiy AI ulanishi keyingi bosqichda qo‘shiladi.';
+input.value='';
+}
+function listen(){
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech){document.getElementById('status').textContent='Brauzer ovozli tanishni qo‘llamayapti';return;}
+const r=new Speech();
+r.lang='uz-UZ';
+r.onstart=()=>document.getElementById('status').textContent='Sizni tinglayapman...';
+r.onresult=e=>{document.getElementById('message').value=e.results[0][0].transcript;send();};
+r.onerror=()=>document.getElementById('status').textContent='Ovoz aniqlanmadi. Qayta urinib ko‘ring.';
+r.onend=()=>document.getElementById('status').textContent='Jarvis ishga tayyor';
+r.start();
+}
+</script>
+</body>
+</html>
